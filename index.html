@@ -10,7 +10,14 @@
     <div class="page-shell">
       <aside class="left-panel panel">
         <div class="label-box">
-          <span class="title">Future Dolphin's Bäckerei</span>
+          <span id="bakery-name" class="title">Future Dolphin's Bäckerei</span>
+          <button id="edit-name-button" class="edit-name-button" type="button" aria-label="Name bearbeiten" title="Name bearbeiten">✎</button>
+        </div>
+
+        <div id="name-editor" class="name-editor" aria-label="Bäckerei-Name ändern" hidden>
+          <input id="name-input" type="text" maxlength="40" autocomplete="off" />
+          <button id="save-name-button" type="button">Speichern</button>
+          <button id="cancel-name-button" type="button">Abbrechen</button>
         </div>
 
         <div class="cookie-counter">

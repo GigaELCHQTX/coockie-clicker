@@ -70,5 +70,50 @@ function renderShop() {
   });
 }
 
+const bakeryName = document.getElementById('bakery-name');
+const editNameButton = document.getElementById('edit-name-button');
+const nameEditor = document.getElementById('name-editor');
+const nameInput = document.getElementById('name-input');
+const saveNameButton = document.getElementById('save-name-button');
+const cancelNameButton = document.getElementById('cancel-name-button');
+
+const savedName = localStorage.getItem('bakeryName');
+if (savedName) {
+  bakeryName.textContent = savedName;
+  document.title = savedName;
+}
+
+function openNameEditor() {
+  nameInput.value = bakeryName.textContent;
+  nameEditor.hidden = false;
+  nameInput.focus();
+  nameInput.select();
+}
+
+function closeNameEditor() {
+  nameEditor.hidden = true;
+}
+
+function saveName() {
+  const newName = nameInput.value.trim();
+  if (!newName) {
+    nameInput.focus();
+    return;
+  }
+
+  bakeryName.textContent = newName;
+  document.title = newName;
+  localStorage.setItem('bakeryName', newName);
+  closeNameEditor();
+}
+
+editNameButton.addEventListener('click', openNameEditor);
+saveNameButton.addEventListener('click', saveName);
+cancelNameButton.addEventListener('click', closeNameEditor);
+nameInput.addEventListener('keydown', (event) => {
+  if (event.key === 'Enter') saveName();
+  if (event.key === 'Escape') closeNameEditor();
+});
+
 renderShop();
 updateStats();
